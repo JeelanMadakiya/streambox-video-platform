@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StreamBox{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <header class="topbar">
+    <a href="{{ url_for('home') }}" class="brand"><span>▶</span> StreamBox</a>
+    <form class="search" action="{{ url_for('home') }}"><span>⌕</span><input name="q" value="{{ query|default('') }}" placeholder="Search videos or creators"></form>
+    <nav>
+      <a href="{{ url_for('home') }}">Discover</a>
+      {% if g.user %}
+        <a href="{{ url_for('dashboard') }}">Studio</a>
+        <a class="avatar" href="{{ url_for('profile', username=g.user.username) }}">{{ g.user.username[0]|upper }}</a>
+        <form action="{{ url_for('logout') }}" method="post"><button class="text-button">Log out</button></form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a class="button small" href="{{ url_for('register') }}">Join free</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

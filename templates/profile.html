@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}@{{ profile_user.username }} · StreamBox{% endblock %}
+{% block content %}
+<section class="profile-head">
+  <div class="profile-avatar">{{ profile_user.username[0]|upper }}</div>
+  <div class="profile-copy"><span class="kicker">Creator profile</span><h1>@{{ profile_user.username }}</h1><p>{{ profile_user.bio or 'This creator is still writing their bio.' }}</p>
+    <div class="profile-stats"><span><strong>{{ stats.video_count }}</strong> videos</span><span><strong>{{ stats.total_views }}</strong> views</span><span><strong>{{ stats.total_likes }}</strong> likes</span></div>
+  </div>
+  {% if g.user and g.user.id == profile_user.id %}<form method="post"><textarea name="bio" maxlength="300" placeholder="Write your creator bio">{{ profile_user.bio }}</textarea><button>Save profile</button></form>{% endif %}
+</section>
+<section><div class="section-heading"><div><span class="kicker">Uploads</span><h2>{{ videos|length }} published videos</h2></div></div>{% include "video_grid.html" %}</section>
+{% endblock %}

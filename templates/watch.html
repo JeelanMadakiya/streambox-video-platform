@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ video.title }} · StreamBox{% endblock %}
+{% block content %}
+<section class="watch-layout">
+  <div>
+    <video class="player" controls autoplay preload="metadata" src="{{ url_for('stream', video_id=video.id) }}"></video>
+    <div class="watch-title"><div><h1>{{ video.title }}</h1><p>{{ video.views }} views · {{ video.created_at[:10] }}</p></div><form action="{{ url_for('like', video_id=video.id) }}" method="post"><button class="like {% if liked %}active{% endif %}">♥ {{ video.like_count }} {{ 'Liked' if liked else 'Like' }}</button></form></div>
+    <div class="creator-row">{% if video.username %}<a class="large-avatar" href="{{ url_for('profile', username=video.username) }}">{{ video.username[0]|upper }}</a>{% else %}<span class="large-avatar">?</span>{% endif %}<div><strong>{% if video.username %}<a href="{{ url_for('profile', username=video.username) }}">@{{ video.username }}</a>{% else %}Legacy creator{% endif %}</strong><p>{{ video.description or 'No description added.' }}</p></div></div>
+  </div>
+  <aside class="comments"><span class="kicker">Conversation</span><h2>{{ comments|length }} comments</h2>{% if g.user %}<form action="{{ url_for('comment', video_id=video.id) }}" method="post"><textarea name="body" required placeholder="Share your thoughts..."></textarea><button>Post comment</button></form>{% else %}<p><a href="{{ url_for('login') }}">Log in</a> to join the conversation.</p>{% endif %}
+  <div class="comment-list">{% for comment in comments %}<article><div class="mini-avatar">{{ comment.username[0]|upper }}</div><div><strong>@{{ comment.username }}</strong><p>{{ comment.body }}</p></div></article>{% else %}<p class="muted">Be the first to leave a comment.</p>{% endfor %}</div></aside>
+</section>
+{% endblock %}

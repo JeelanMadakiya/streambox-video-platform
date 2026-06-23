@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not query %}
+<section class="hero-home">
+  <div>
+    <span class="pill">A home for original video</span>
+    <h1>Stories worth<br><em>pressing play.</em></h1>
+    <p>Discover fresh perspectives, share your work, and build a community around what you create.</p>
+    {% if not g.user %}<a class="button" href="{{ url_for('register') }}">Start creating <span>→</span></a>{% endif %}
+  </div>
+  <div class="hero-art"><div class="orb"><span>▶</span></div><div class="float-card card-a">4K<br><small>crisp uploads</small></div><div class="float-card card-b">♥ 12.8K<br><small>community likes</small></div></div>
+</section>
+{% endif %}
+<section>
+  <div class="section-heading"><div><span class="kicker">{{ 'Search results' if query else 'Fresh from creators' }}</span><h2>{{ 'Videos matching “' ~ query ~ '”' if query else 'Explore the latest' }}</h2></div><span>{{ videos|length }} videos</span></div>
+  {% include "video_grid.html" %}
+</section>
+{% endblock %}

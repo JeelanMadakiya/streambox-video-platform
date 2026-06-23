@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Creator Studio · StreamBox{% endblock %}
+{% block content %}
+<section class="studio-head"><div><span class="kicker">Creator studio</span><h1>Make something<br><em>people remember.</em></h1><p>Upload, publish, and track your growing video library.</p></div>
+<form class="upload-card" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+  <div class="upload-icon">↑</div><h2>Publish a new video</h2>
+  <label>Video title<input name="title" placeholder="Give your video a memorable title"></label>
+  <label>Description<textarea name="description" placeholder="Tell viewers what this video is about"></textarea></label>
+  <label class="file-input">Choose video<input type="file" name="video" accept="video/*" required></label>
+  <button type="submit">Upload and process <span>→</span></button><small>Thumbnail generated automatically with FFmpeg</small>
+</form></section>
+<section><div class="section-heading"><div><span class="kicker">Your library</span><h2>Published videos</h2></div><span>{{ videos|length }} total</span></div>
+{% if videos %}<div class="manage-list">{% for video in videos %}<article><a class="manage-thumb" href="{{ url_for('watch', video_id=video.id) }}">{% if video.thumbnail_key %}<img src="{{ url_for('thumbnail', video_id=video.id) }}">{% else %}<span>▶</span>{% endif %}</a><div><h3>{{ video.title }}</h3><p>{{ video.views }} views · {{ video.like_count }} likes · {{ video.comment_count }} comments · {{ video.size|filesize }}</p></div><form action="{{ url_for('delete', video_id=video.id) }}" method="post" onsubmit="return confirm('Delete this video?')"><button class="danger">Delete</button></form></article>{% endfor %}</div>{% else %}<div class="empty"><h3>Your studio is ready</h3><p>Upload your first video to get started.</p></div>{% endif %}
+</section>
+{% endblock %}

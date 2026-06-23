@@ -1,0 +1,18 @@
+{% if videos %}
+<div class="video-grid">
+  {% for video in videos %}
+  <article class="video-card">
+    <a href="{{ url_for('watch', video_id=video.id) }}" class="preview">
+      {% if video.thumbnail_key %}<img src="{{ url_for('thumbnail', video_id=video.id) }}" alt="Thumbnail for {{ video.title }}">{% else %}<div class="fallback"><span>▶</span></div>{% endif %}
+      <span class="play">▶</span>
+    </a>
+    <div class="card-body">
+      <div class="mini-avatar">{{ (video.username or '?')[0]|upper }}</div>
+      <div class="card-copy"><h3><a href="{{ url_for('watch', video_id=video.id) }}">{{ video.title }}</a></h3><p>{% if video.username %}<a href="{{ url_for('profile', username=video.username) }}">@{{ video.username }}</a> · {% endif %}{{ video.views }} views · {{ video.like_count }} likes</p></div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><div>⌕</div><h3>Nothing to play yet</h3><p>Try another search or upload the first video.</p></div>
+{% endif %}
